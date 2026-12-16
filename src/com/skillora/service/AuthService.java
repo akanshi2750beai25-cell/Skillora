@@ -61,6 +61,12 @@ public class AuthService {
         if (!InputValidator.isNonEmpty(student.getRollNumber())) {
             throw new SkilloraException("Roll number is required.");
         }
+        if (!InputValidator.isNonEmpty(student.getCollege())) {
+            throw new SkilloraException("College name is required.");
+        }
+        if (!InputValidator.isNonEmpty(student.getBranch())) {
+            throw new SkilloraException("Academic branch is required.");
+        }
         if (!InputValidator.isValidCgpa(student.getCgpa())) {
             throw new SkilloraException("CGPA must be between 0.00 and 10.00.");
         }

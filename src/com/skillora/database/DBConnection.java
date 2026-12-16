@@ -9,7 +9,7 @@ import java.util.Properties;
 
 /**
  * Manages database connectivity using the Singleton pattern.
- * Keeps database credentials externalized in db.properties.
+ * Keeps database credentials externalized in db.properties as required.
  * Demonstrates: Singleton Pattern, JDBC DriverManager, Connection management.
  */
 public class DBConnection {
@@ -31,7 +31,7 @@ public class DBConnection {
                 Properties props = FileUtil.loadDatabaseProperties();
                 String url = props.getProperty("db.url", "jdbc:mysql://localhost:3306/skillora_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC");
                 String user = props.getProperty("db.user", "root");
-                String pass = props.getProperty("db.password", "");
+                String pass = props.getProperty("db.password", "root");
 
                 connection = DriverManager.getConnection(url, user, pass);
             } catch (ClassNotFoundException e) {
@@ -39,6 +39,18 @@ public class DBConnection {
             }
         }
         return connection;
+    }
+
+    /**
+     * Checks if a live database connection can be established.
+     */
+    public static boolean isConnected() {
+        try {
+            Connection conn = getConnection();
+            return conn != null && !conn.isClosed();
+        } catch (SQLException e) {
+            return false;
+        }
     }
 
     /**

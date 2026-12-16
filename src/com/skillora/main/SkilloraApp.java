@@ -103,10 +103,15 @@ public class SkilloraApp {
             String college = scanner.nextLine().trim();
             System.out.print("Academic Branch (e.g. Computer Science, IT): ");
             String branch = scanner.nextLine().trim();
-            System.out.print("Current Semester (1-8): ");
+            System.out.print("Current Semester (1-12): ");
             int semester = Integer.parseInt(scanner.nextLine().trim());
             System.out.print("Current CGPA (0.00 - 10.00): ");
             double cgpa = Double.parseDouble(scanner.nextLine().trim());
+
+            if (college.isEmpty() || branch.isEmpty()) {
+                ConsoleTheme.printError("College and Branch cannot be empty. Registration cancelled.");
+                return;
+            }
 
             Student newStudent = new Student(name, email, password, rollNumber, college, branch, semester, cgpa);
 

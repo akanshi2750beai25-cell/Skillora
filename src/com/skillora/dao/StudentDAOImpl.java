@@ -36,19 +36,21 @@ public class StudentDAOImpl implements StudentDAO {
                 uStmt.executeUpdate();
 
                 try (ResultSet rs = uStmt.getGeneratedKeys()) {
-                    if (rs.next()) {
-                        int userId = rs.getInt(1);
-                        student.setUserId(userId);
+                    if (!rs.next()) {
+                        throw new SQLException("Failed to retrieve generated user ID for student.");
+                    }
 
-                        try (PreparedStatement sStmt = conn.prepareStatement(studentSql)) {
-                            sStmt.setInt(1, userId);
-                            sStmt.setString(2, student.getRollNumber());
-                            sStmt.setString(3, student.getCollege());
-                            sStmt.setString(4, student.getBranch());
-                            sStmt.setInt(5, student.getSemester());
-                            sStmt.setDouble(6, student.getCgpa());
-                            sStmt.executeUpdate();
-                        }
+                    int userId = rs.getInt(1);
+                    student.setUserId(userId);
+
+                    try (PreparedStatement sStmt = conn.prepareStatement(studentSql)) {
+                        sStmt.setInt(1, userId);
+                        sStmt.setString(2, student.getRollNumber());
+                        sStmt.setString(3, student.getCollege());
+                        sStmt.setString(4, student.getBranch());
+                        sStmt.setInt(5, student.getSemester());
+                        sStmt.setDouble(6, student.getCgpa());
+                        sStmt.executeUpdate();
                     }
                 }
             }
